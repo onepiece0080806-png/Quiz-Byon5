@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kuiz Byon5 Electrical</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f9fa;
+      color: #333;
+      margin: 0;
+      padding: 20px;
+    }
+    .quiz-container {
+      max-width: 700px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #007BFF;
+    }
+    .question {
+      font-weight: bold;
+      margin: 20px 0 10px;
+    }
+    .options label {
+      display: block;
+      margin: 8px 0;
+      cursor: pointer;
+    }
+    button {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      background: #007BFF;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    #result {
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <h1>Kuiz Sir Keith</h1>
+    <form id="quizForm">
+      <!-- Soalan 1 -->
+      <div>
+        <p class="question">1. Siapakah fighter terkuat didalam kelas sir Keith?</p>
+        <div class="options">
+          <label><input type="radio" name="q1" value="a"> A. Syazwin manjahh</label>
+          <label><input type="radio" name="q1" value="b"> B. Felix Slebew</label>
+          <label><input type="radio" name="q1" value="c"> C. Alexander Hamilton</label>
+          <label><input type="radio" name="q1" value="d"> D. Morris snoopdog</label>
+        </div>
+      </div>
+      <!-- Soalan 2 -->
+      <div>
+        <p class="question">2. Siapakah orang pertama yang left group?</p>
+        <div class="options">
+          <label><input type="radio" name="q2" value="a"> A. Yein Yeon</label>
+          <label><input type="radio" name="q2" value="b"> B. Boni</label>
+          <label><input type="radio" name="q2" value="c"> C. Felix</label>
+          <label><input type="radio" name="q2" value="d"> D. Josh</label>
+        </div>
+      </div>
+      <!-- Soalan 3 -->
+      <div>
+        <p class="question">3. Siapakah ketua kelas barai dalam kelas sir Keith?</p>
+        <div class="options">
+          <label><input type="radio" name="q3" value="a"> A. Ren</label>
+          <label><input type="radio" name="q3" value="b"> B. Josh</label>
+          <label><input type="radio" name="q3" value="c"> C. Des</label>
+          <label><input type="radio" name="q3" value="d"> D. Khai</label>
+        </div>
+      </div>
+      <!-- Soalan 4 -->
+      <div>
+        <p class="question">4. Bilakah byon 5 electrical bermula?</p>
+        <div class="options">
+          <label><input type="radio" name="q4" value="a"> A. 10 jun 2030</label>
+          <label><input type="radio" name="q4" value="b"> B. 1 jan 2971</label>
+          <label><input type="radio" name="q4" value="c"> C. 26 Aug 8169</label>
+          <label><input type="radio" name="q4" value="d"> D. 14 sep 1781</label>
+        </div>
+      </div>
+      <!-- Soalan 5 -->
+      <div>
+        <p class="question">5. Siapakah yang akan menang byon 5 electrical?</p>
+        <div class="options">
+          <label><input type="radio" name="q5" value="a"> A. Syazwin manjah</label>
+          <label><input type="radio" name="q5" value="b"> B. Felix Slebew</label>
+          <label><input type="radio" name="q5" value="c"> C. Alexander Hamilton</label>
+          <label><input type="radio" name="q5" value="d"> D. Morris snoopdog</label>
+        </div>
+      </div>
+      <button type="button" onclick="checkAnswers()">Hantar Jawapan</button>
+    </form>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function checkAnswers() {
+      const answers = {
+        q1: "b",
+        q2: "c",
+        q3: "b",
+        q4: "a",
+        q5: "a"
+      };
+      let score = 0;
+      const form = document.forms['quizForm'];
+      for (let key in answers) {
+        if (form[key].value === answers[key]) {
+          score++;
+        }
+      }
+      document.getElementById('result').innerHTML = "Markah anda: " + score + " / 5";
+    }
+  </script>
+</body>
+</html>
